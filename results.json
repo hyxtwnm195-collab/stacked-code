@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "cfg": {
+      "vocab": 8192,
+      "d": 128,
+      "layers": 3,
+      "heads": 4,
+      "ctx": 128
+    },
+    "steps": 80,
+    "batch": 4,
+    "lr": 0.003,
+    "tokens_seen_per_arm": 40960,
+    "chains": 81,
+    "stacked_samples": 648,
+    "raw_tokens": {
+      "stacked": 110841,
+      "shuffled_blocks": 27096
+    },
+    "note": "三合一在跑占CPU/内存,故用同架构缩小版约1.7M参数、80步对照(用户催后缩小);结论只对小规模成立"
+  },
+  "results": [
+    {
+      "arm": "baseline_untrained",
+      "heldout_stacked_loss": 9.0698,
+      "questions_answer_loss": 9.0546,
+      "val_bin_loss": 9.0639,
+      "syntax_ok": "4/10"
+    },
+    {
+      "arm": "A_stacked",
+      "train_loss_first20": 5.8381,
+      "train_loss_last20": 3.3594,
+      "heldout_stacked_loss": 4.0259,
+      "questions_answer_loss": 10.7991,
+      "val_bin_loss": 9.6833,
+      "syntax_ok": "0/10",
+      "train_sec": 31.0,
+      "samples": [
+        {
+          "q": "写一个函数add,返回两个数之和",
+          "syntax_ok": false,
+          "sample": "# 题目:写一个函数add,返回两个数之和\ndef add(a, b):\n\n\n\n   ):\n\n   ):\n\n\n\n   (items):\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "q": "写一个函数is_even,判断偶数",
+          "syntax_ok": false,
+          "sample": "# 题目:写一个函数is_even,判断偶数\ndef is_even(n):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "q": "写一个函数max_of,返回列表最大值",
+          "syntax_ok": false,
+          "sample": "# 题目:写一个函数max_of,返回列表最大值\ndef max_of(nums):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n   ("
+        }
+      ]
+    },
+    {
+      "arm": "B_shuffled_same_blocks",
+      "train_loss_first20": 5.6197,
+      "train_loss_last20": 3.6197,
+      "heldout_stacked_loss": 4.4169,
+      "questions_answer_loss": 9.2545,
+      "val_bin_loss": 8.9851,
+      "syntax_ok": "0/10",
+      "train_sec": 30.6,
+      "samples": [
+        {
+          "q": "写一个函数add,返回两个数之和",
+          "syntax_ok": false,
+          "sample": "# 题目:写一个函数add,返回两个数之和\ndef add(a, b):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "q": "写一个函数is_even,判断偶数",
+          "syntax_ok": false,
+          "sample": "# 题目:写一个函数is_even,判断偶数\ndef is_even(n):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "q": "写一个函数max_of,返回列表最大值",
+          "syntax_ok": false,
+          "sample": "# 题目:写一个函数max_of,返回列表最大值\ndef max_of(nums):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        }
+      ]
+    },
+    {
+      "arm": "C_ordinary_corpus",
+      "train_loss_first20": 7.1369,
+      "train_loss_last20": 5.6446,
+      "heldout_stacked_loss": 5.776,
+      "questions_answer_loss": 8.8571,
+      "val_bin_loss": 6.6687,
+      "syntax_ok": "10/10",
+      "train_sec": 30.7,
+      "samples": [
+        {
+          "q": "写一个函数add,返回两个数之和",
+          "syntax_ok": true,
+          "sample": "# 题目:写一个函数add,返回两个数之和\ndef add(a, b):\n    \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \""
+        },
+        {
+          "q": "写一个函数is_even,判断偶数",
+          "syntax_ok": true,
+          "sample": "# 题目:写一个函数is_even,判断偶数\ndef is_even(n):\n    \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \""
+        },
+        {
+          "q": "写一个函数max_of,返回列表最大值",
+          "syntax_ok": true,
+          "sample": "# 题目:写一个函数max_of,返回列表最大值\ndef max_of(nums):\n    \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \""
+        }
+      ]
+    }
+  ]
+}

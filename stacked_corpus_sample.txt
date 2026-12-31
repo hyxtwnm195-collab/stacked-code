@@ -1,0 +1,110 @@
+# stock a2_2
+shelfa2_2 = {'map': 45, 'bag': 23, 'pen': 22, 'hat': 18}
+print(shelfa2_2)
+
+def add_a2_2(d, key, n):
+    d[key] = d.get(key, 0) + n
+    return d
+
+def total_a2_2(d):
+    return sum(d.values())
+
+def biggest_a2_2(d):
+    return max(d, key=d.get)
+
+def report_a2_2(d):
+    print('kinds', len(d))
+    print('total', total_a2_2(d))
+    print('biggest', biggest_a2_2(d))
+
+class Storea2_2:
+    def __init__(self, d):
+        self.d = dict(d)
+    def add(self, key, n):
+        add_a2_2(self.d, key, n)
+    def show(self):
+        report_a2_2(self.d)
+
+def main_a2_2():
+    store = Storea2_2(shelfa2_2)
+    store.add('extra', 2)
+    store.show()
+
+if __name__ == '__main__':
+    main_a2_2()
+
+
+===== 样本(叠到第8块) =====
+
+# data a0_5
+scoresa0_5 = [38, 39, 27, 99, 93, 77]
+print(scoresa0_5)
+
+def total_a0_5(items):
+    return sum(items)
+
+def average_a0_5(items):
+    return total_a0_5(items) / len(items)
+
+def above_a0_5(items):
+    avg = average_a0_5(items)
+    return [x for x in items if x > avg]
+
+def report_a0_5(items):
+    print('count', len(items))
+    print('average', average_a0_5(items))
+    print('above', above_a0_5(items))
+
+class Trackera0_5:
+    def __init__(self, items):
+        self.items = list(items)
+    def add(self, x):
+        self.items.append(x)
+    def show(self):
+        report_a0_5(self.items)
+
+def main_a0_5():
+    tracker = Trackera0_5(scoresa0_5)
+    tracker.add(76)
+    tracker.show()
+
+if __name__ == '__main__':
+    main_a0_5()
+
+
+===== 样本(叠到第8块) =====
+
+# stock a2_4
+shelfa2_4 = {'pen': 23, 'bag': 40, 'hat': 19, 'box': 13}
+print(shelfa2_4)
+
+def add_a2_4(d, key, n):
+    d[key] = d.get(key, 0) + n
+    return d
+
+def total_a2_4(d):
+    return sum(d.values())
+
+def biggest_a2_4(d):
+    return max(d, key=d.get)
+
+def report_a2_4(d):
+    print('kinds', len(d))
+    print('total', total_a2_4(d))
+    print('biggest', biggest_a2_4(d))
+
+class Storea2_4:
+    def __init__(self, d):
+        self.d = dict(d)
+    def add(self, key, n):
+        add_a2_4(self.d, key, n)
+    def show(self):
+        report_a2_4(self.d)
+
+def main_a2_4():
+    store = Storea2_4(shelfa2_4)
+    store.add('plus', 19)
+    store.show()
+
+if __name__ == '__main__':
+    main_a2_4()
